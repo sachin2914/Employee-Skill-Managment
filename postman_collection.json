@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Employee Skill APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"sachin\", \"password\": \"Secret123!\", \"email\": \"sachin@example.com\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8085/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"sachin\", \"password\": \"Secret123!\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8085/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Skills (public GET)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8085/api/skill",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "skill"
+          ]
+        }
+      }
+    }
+  ]
+}

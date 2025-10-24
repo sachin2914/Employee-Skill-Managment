@@ -1,0 +1,52 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: authdb
+    ports:
+      - 5432:5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker-initdb:/docker-entrypoint-initdb.d
+
+  auth-service:
+    build: ./auth-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    ports:
+      - 8081:8081
+    depends_on:
+      - postgres
+
+  profile-service:
+    build: ./profile-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    ports:
+      - 8082:8082
+    depends_on:
+      - postgres
+
+  skill-service:
+    build: ./skill-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    ports:
+      - 8083:8083
+    depends_on:
+      - postgres
+
+  gateway:
+    build: ./gateway-service
+    ports:
+      - 8085:8085
+    depends_on:
+      - auth-service
+      - profile-service
+      - skill-service
+
+volumes:
+  pgdata:
